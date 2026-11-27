@@ -1,0 +1,8 @@
+.env
+backups/
+node_modules/
+frontend/dist/
+__pycache__/
+*.db
+.pytest_cache/
+.ca-local.crt

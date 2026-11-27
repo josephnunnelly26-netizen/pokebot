@@ -1,0 +1,13 @@
+# Caddy gets a free HTTPS certificate for your address automatically and renews it.
+{$DOMAIN} {
+	encode zstd gzip
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		-Server
+	}
+	# limit request size (no big uploads needed)
+	request_body {
+		max_size 1MB
+	}
+	reverse_proxy api:8000
+}
