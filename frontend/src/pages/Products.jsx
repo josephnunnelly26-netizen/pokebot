@@ -46,8 +46,8 @@ export default function Products() {
   const Actions = ({ p, compact }) => (
     <>
       {!compact && <button className="btn-sm" onClick={() => setViewing(p.id)}>Details</button>}
-      <button className="btn-sm" onClick={() => setEditing(p)}>Edit</button>
-      <button className="btn-sm" onClick={() => act(() => post(`/products/${p.id}/${p.enabled ? 'pause' : 'resume'}`))}>{p.enabled ? 'Pause' : 'Resume'}</button>
+      <button className="btn-sm" title="Edit" onClick={() => setEditing(p)}>{compact ? '✎' : 'Edit'}</button>
+      <button className="btn-sm" title={p.enabled ? 'Pause' : 'Resume'} onClick={() => act(() => post(`/products/${p.id}/${p.enabled ? 'pause' : 'resume'}`))}>{compact ? (p.enabled ? '❚❚' : '▶') : (p.enabled ? 'Pause' : 'Resume')}</button>
       <button className="btn-sm" title="Check now" onClick={() => act(() => post(`/products/${p.id}/check-now`), 'Check queued')}>↻</button>
       <button className="btn-sm" title="Duplicate" onClick={() => act(() => post(`/products/${p.id}/duplicate`), 'Copied (paused so you can edit it)')}>⧉</button>
       <button className="btn-sm btn-danger" title="Delete" onClick={() => confirm(`Delete "${p.name}"?`) && act(() => del(`/products/${p.id}`), 'Deleted')}>🗑</button>
@@ -94,7 +94,7 @@ export default function Products() {
             <thead><tr>
               <th style={{ width: 30 }}><input type="checkbox" checked={selected.size === rows.length} onChange={e => setSelected(e.target.checked ? new Set(rows.map(r => r.id)) : new Set())} /></th>
               {th('name', 'Product')}{th('retailer_name', 'Store')}{th('price', 'Price')}{th('msrp', 'MSRP')}{th('stock', 'Stock')}
-              <th>SKU / UPC</th>{th('priority', 'Priority')}{th('last_checked_at', 'Checked')}<th />
+{th('priority', 'Priority')}{th('last_checked_at', 'Checked')}<th />
             </tr></thead>
             <tbody>
               {rows.map(p => {
@@ -107,15 +107,14 @@ export default function Products() {
                         <Thumb src={p.image_url} />
                         <div style={{ minWidth: 0 }}>
                           <a className="pname" style={{ color: 'var(--text)', cursor: 'pointer' }} onClick={() => setViewing(p.id)}>{p.name}</a>
-                          <div className="small muted">{CATEGORY_LABEL[p.category] || label(p.category)} · {label(p.purchase_mode)}{p.url && <> · <a href={p.url} target="_blank" rel="noopener noreferrer">link ↗</a></>}</div>
+                          <div className="small muted">{CATEGORY_LABEL[p.category] || label(p.category)} · {label(p.purchase_mode)}{p.sku && ` · SKU ${p.sku}`}{p.url && <> · <a href={p.url} target="_blank" rel="noopener noreferrer">link ↗</a></>}</div>
                         </div>
                       </div>
                     </td>
-                    <td>{p.retailer_name}</td>
+                    <td className="small">{p.retailer_name}</td>
                     <td className="num">{money(p.price)}{p.max_price && p.price > p.max_price ? <div><Badge color="red">over max</Badge></div> : null}</td>
                     <td className="num muted">{money(p.msrp)}</td>
                     <td><Badge color={color}>{st}</Badge>{p.last_error && <div className="small" style={{ color: '#fca5a5', maxWidth: 220 }} title={p.last_error}>{p.last_error.slice(0, 60)}</div>}</td>
-                    <td className="small muted">{p.sku || '—'}<br />{p.upc}</td>
                     <td><Badge color={PRIORITY_COLOR[p.priority]}>{label(p.priority)}</Badge></td>
                     <td className="small muted">{ago(p.last_checked_at)}</td>
                     <td><div className="row" style={{ flexWrap: 'nowrap', gap: 4 }}><Actions p={p} compact /></div></td>

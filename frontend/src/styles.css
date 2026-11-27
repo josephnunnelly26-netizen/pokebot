@@ -115,7 +115,7 @@ label.field .hint { font-weight: 400; font-size: 12px; }
 /* tables */
 .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); background: var(--panel); }
 table { width: 100%; border-collapse: collapse; font-size: 14px; }
-th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+th, td { text-align: left; padding: 10px 9px; border-bottom: 1px solid var(--border); vertical-align: middle; }
 th { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; font-weight: 700; background: var(--panel-2);
   position: sticky; top: 0; cursor: pointer; white-space: nowrap; }
 tr:last-child td { border-bottom: none; }
