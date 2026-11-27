@@ -10,7 +10,7 @@ say() { printf '\n\033[1;33m==> %s\033[0m\n' "$*"; }
 if [ "$(id -u)" -ne 0 ]; then echo "Please run with sudo:  sudo bash scripts/install.sh"; exit 1; fi
 
 say "Updating Ubuntu and installing basics (takes a few minutes)"
-export DEBIAN_FRONTEND=noninteractive
+export DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a
 apt-get update -y
 apt-get upgrade -y
 apt-get install -y ca-certificates curl git ufw fail2ban unattended-upgrades openssl python3
