@@ -33,7 +33,7 @@ Easiest: in DigitalOcean, click your Droplet → **Access → Launch Droplet Con
 Paste this into the server terminal and press Enter:
 
 ```bash
-INSTALL_COMMAND_GOES_HERE
+curl -fsSL https://raw.githubusercontent.com/josephnunnelly26-netizen/pokebot/main/scripts/bootstrap.sh | sudo bash
 ```
 
 It will:
